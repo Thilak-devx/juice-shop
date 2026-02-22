@@ -22,13 +22,16 @@ describe('/#/contact', () => {
       cy.get('#userId').clear().type('2')
       cy.get('#rating').type('{rightarrow}{rightarrow}{rightarrow}')
       cy.get('#comment').type('Picard stinks!')
-      cy.get('#submitButton').click({ force: true }) // FIXME Analyze Cypress recordings to properly fix behavior during test
+      cy.get('#submitButton').click() // FIXME Analyze Cypress recordings to properly fix behavior during test
 
       cy.visit('/#/administration')
+      cy.contains('Picard stinks!', { timeout: 10000 }).should('exist')
 
-      cy.get(
-        '.customer-table > .mat-mdc-table > :nth-child(8) > .cdk-column-user'
-      ).then(($val) => {
+      cy.contains('Picard stinks!', { timeout: 10000 })
+        .closest('[role="row"]')
+        .find('.cdk-column-user')
+        .should('contain.text', '2')
+      .then(($val) => {
         if ($val.text() !== ' 2') {
           cy.get(
             '.customer-table > .mat-mdc-table > :nth-child(9) > .cdk-column-user'
@@ -58,7 +61,7 @@ describe('/#/contact', () => {
           cy.get('#comment').type(
             '<<script>Foo</script>iframe src="javascript:alert(`xss`)">'
           )
-          cy.get('#submitButton').click({ force: true }) // FIXME Analyze Cypress recordings to properly fix behavior during test
+          cy.get('#submitButton').click() // FIXME Analyze Cypress recordings to properly fix behavior during test
 
           cy.visit('/#/about')
           cy.on('window:alert', (t) => {
@@ -81,7 +84,7 @@ describe('/#/contact', () => {
       cy.get('#comment').type('sanitize-html 1.4.2 is non-recursive.')
       cy.get('#comment').type('express-jwt 0.1.3 has broken crypto.')
 
-      cy.get('#submitButton').click({ force: true }) // FIXME Analyze Cypress recordings to properly fix behavior during test
+      cy.get('#submitButton').click() // FIXME Analyze Cypress recordings to properly fix behavior during test
       cy.expectChallengeSolved({ challenge: 'Vulnerable Library' })
     })
   })
@@ -92,7 +95,7 @@ describe('/#/contact', () => {
       cy.get('#comment').type(
         'The following libraries are bad for crypto: z85, base85, md5 and hashids'
       )
-      cy.get('#submitButton').click({ force: true }) // FIXME Analyze Cypress recordings to properly fix behavior during test
+      cy.get('#submitButton').click() // FIXME Analyze Cypress recordings to properly fix behavior during test
       cy.expectChallengeSolved({ challenge: 'Weird Crypto' })
     })
   })
@@ -103,7 +106,7 @@ describe('/#/contact', () => {
       cy.get('#comment').type(
         'You are a typosquatting victim of this NPM package: epilogue-js'
       )
-      cy.get('#submitButton').click({ force: true }) // FIXME Analyze Cypress recordings to properly fix behavior during test
+      cy.get('#submitButton').click() // FIXME Analyze Cypress recordings to properly fix behavior during test
       cy.expectChallengeSolved({ challenge: 'Legacy Typosquatting' })
     })
   })
@@ -114,7 +117,7 @@ describe('/#/contact', () => {
       cy.get('#comment').type(
         'You are a typosquatting victim of this NPM package: ngy-cookie'
       )
-      cy.get('#submitButton').click({ force: true }) // FIXME Analyze Cypress recordings to properly fix behavior during test
+      cy.get('#submitButton').click() // FIXME Analyze Cypress recordings to properly fix behavior during test
       cy.expectChallengeSolved({ challenge: 'Frontend Typosquatting' })
     })
   })
@@ -125,7 +128,7 @@ describe('/#/contact', () => {
       cy.get('#comment').type(
         'Pickle Rick is hiding behind one of the support team ladies'
       )
-      cy.get('#submitButton').click({ force: true }) // FIXME Analyze Cypress recordings to properly fix behavior during test
+      cy.get('#submitButton').click() // FIXME Analyze Cypress recordings to properly fix behavior during test
       cy.expectChallengeSolved({ challenge: 'Steganography' })
     })
   })
@@ -229,7 +232,7 @@ describe('/#/contact', () => {
       cy.get('#comment').type(
         'Turn on 2FA! Now!!! https://github.com/eslint/eslint-scope/issues/39'
       )
-      cy.get('#submitButton').click({ force: true }) // FIXME Analyze Cypress recordings to properly fix behavior during test
+      cy.get('#submitButton').click() // FIXME Analyze Cypress recordings to properly fix behavior during test
       cy.expectChallengeSolved({ challenge: 'Supply Chain Attack' })
     })
   })
@@ -242,7 +245,7 @@ describe('/#/contact', () => {
           pastebinLeakProduct.keywordsForPastebinDataLeakChallenge ? pastebinLeakProduct.keywordsForPastebinDataLeakChallenge.toString() : '?'
         )
       })
-      cy.get('#submitButton').click({ force: true }) // FIXME Analyze Cypress recordings to properly fix behavior during test
+      cy.get('#submitButton').click() // FIXME Analyze Cypress recordings to properly fix behavior during test
       cy.expectChallengeSolved({ challenge: 'Leaked Unsafe Product' })
     })
   })
